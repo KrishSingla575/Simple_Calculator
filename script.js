@@ -11,8 +11,8 @@
     error.textContent = '';
   };
 
-  // A small recursive-descent parser keeps expression input predictable and avoids eval().
-  function evaluate(source) {
+  // Parse the supported arithmetic tokens directly; input is never executed as JavaScript.
+  function parseExpression(source) {
     const tokens = source.replaceAll('×', '*').replaceAll('÷', '/').replaceAll('−', '-').match(/\d*\.?\d+|[+\-*/()%]/g);
     if (!tokens || tokens.join('') !== source.replaceAll(' ', '').replaceAll('×', '*').replaceAll('÷', '/').replaceAll('−', '-')) throw new Error('Check the expression and try again.');
     let index = 0;
@@ -60,7 +60,7 @@
   function calculate() {
     if (!current) return;
     try {
-      const answer = evaluate(current);
+      const answer = parseExpression(current);
       result.textContent = Number(answer).toLocaleString('en-US', { maximumFractionDigits: 10 });
       current = String(answer);
       justCalculated = true;
@@ -93,7 +93,7 @@
     else if (key.dataset.action === 'delete') { current = current.slice(0, -1); result.textContent = '\u00a0'; justCalculated = false; render(); }
     else if (key.dataset.action === 'equals') calculate();
     else if (key.dataset.action === 'sign') {
-      try { if (current) current = String(-evaluate(current)); } catch { current = current.startsWith('-') ? current.slice(1) : `-${current}`; }
+      try { if (current) current = String(-parseExpression(current)); } catch { current = current.startsWith('-') ? current.slice(1) : `-${current}`; }
       justCalculated = false; render();
     } else add(key.dataset.value);
   });
