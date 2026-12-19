@@ -1,14 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <title>Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f8">
+  <title>Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-<script src="script.js"></script>
 <body>
-    <h1>Devclub Bootcamp</h1>
-    <h3>Calculator</h3>
-    <input id="expression" placeholder="Enter expression" type="text"/>
-    <button id="calc" onclick="calculate()">Calculate</button>
-    <h2 id="kuchbhi"></h2>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="EkTarfacalc home"><span class="brand-mark">÷</span><span>EkTarfacalc</span></a>
+      <span class="top-note"><span class="status-dot"></span> Simple things, solved</span>
+    </header>
+
+    <section class="calculator-wrap" aria-label="Calculator">
+      <div class="intro">
+        <p class="eyebrow">YOUR EVERYDAY CALCULATOR</p>
+        <h1>Make it <span>add up.</span></h1>
+        <p class="subtitle">A little space to think, and get the numbers right.</p>
+      </div>
+
+      <div class="calculator">
+        <div class="display" aria-live="polite">
+          <div class="display-label"><span>DISPLAY</span><span class="mode"><i></i> STANDARD</span></div>
+          <div id="expression" class="expression" aria-label="Expression">0</div>
+          <div id="result" class="result" aria-label="Result">&nbsp;</div>
+          <div id="error" class="error" role="alert"></div>
+        </div>
+        <div class="keypad" role="group" aria-label="Calculator keys">
+          <button class="key utility" data-action="clear" aria-label="Clear all">AC</button>
+          <button class="key utility" data-action="delete" aria-label="Delete last character">⌫</button>
+          <button class="key utility" data-value="%" aria-label="Percent">%</button>
+          <button class="key operator" data-value="÷" aria-label="Divide">÷</button>
+
+          <button class="key" data-value="7">7</button><button class="key" data-value="8">8</button><button class="key" data-value="9">9</button><button class="key operator" data-value="×" aria-label="Multiply">×</button>
+          <button class="key" data-value="4">4</button><button class="key" data-value="5">5</button><button class="key" data-value="6">6</button><button class="key operator" data-value="−" aria-label="Subtract">−</button>
+          <button class="key" data-value="1">1</button><button class="key" data-value="2">2</button><button class="key" data-value="3">3</button><button class="key operator" data-value="+" aria-label="Add">+</button>
+          <button class="key utility" data-action="sign" aria-label="Change sign">+/−</button><button class="key" data-value="0">0</button><button class="key" data-value=".">.</button><button class="key equals" data-action="equals" aria-label="Calculate">=</button>
+        </div>
+        <div class="calculator-foot"><span>⌨ &nbsp;Keyboard supported</span><span>Clear your mind, one number at a time.</span></div>
+      </div>
+      <p class="tip"><span>TIP</span> You can use your keyboard, too. Press <kbd>Enter</kbd> to see the result.</p>
+    </section>
+    <footer>MADE FOR THE EVERYDAY <span>✳</span></footer>
+  </main>
 </body>
 </html>
